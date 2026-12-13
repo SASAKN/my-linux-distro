@@ -49,9 +49,9 @@ local menu        = "hyprlauncher"
 -- Or execute your favorite apps at launch like this:
 --
 hl.on("hyprland.start", function ()
-    hl.exec("awww-daemon")
-    hl.exec("sleep 1")
-    hl.exec("awww img /usr/share/backgrounds/test.png")
+    hl.exec_cmd("awww-daemon")
+    hl.exec_cmd("sleep 1")
+    hl.exec_cmd("awww img /usr/share/backgrounds/test.png")
 end)
 
 
