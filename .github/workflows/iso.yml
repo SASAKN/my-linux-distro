@@ -1,0 +1,29 @@
+name: ISO
+
+on:
+  push:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    container:
+      image: archlinux:base
+      options: --privileged
+    steps:
+      
+      - name: Install packages
+        run: pacman -Syu --noconfirm archiso
+
+      - name: Checkout
+        uses: actions/checkout@v6
+
+      - name: Build ISO
+        run: mkarchiso -v -o ./out ./my_config
+
+      - name: Upload ISO
+        uses: actions/upload-artifact@v6
+        with:
+          name: iso-files
+          path: ./out/*.iso
+          retention-days: 1
+
