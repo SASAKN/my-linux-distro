@@ -1,7 +1,7 @@
 name: ISO
 
 on:
-  push:
+  workflow_dispatch:
 
 jobs:
   build:
@@ -26,4 +26,3 @@ jobs:
           name: iso-files
           path: ./out/*.iso
           retention-days: 1
-
